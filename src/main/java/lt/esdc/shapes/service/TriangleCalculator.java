@@ -1,0 +1,64 @@
+package lt.esdc.shapes.service;
+
+import java.util.List;
+import lt.esdc.shapes.entity.Point;
+import lt.esdc.shapes.entity.Triangle;
+
+/**
+ * Service class for calculating properties of a triangle.
+ */
+public class TriangleCalculator {
+  private final PointCalculator pointCalculator = new PointCalculator();
+
+  /**
+   * Calculates the lengths of the sides of a given triangle.
+   *
+   * @param triangle the triangle for which to calculate the side lengths
+   * @return a list containing the lengths of the sides of the triangle
+   */
+  public List<Double> getSides(Triangle triangle) {
+    List<Point> points = triangle.getVertices();
+    double a = pointCalculator.calculateDistance(points.get(0), points.get(1));
+    double b = pointCalculator.calculateDistance(points.get(1), points.get(2));
+    double c = pointCalculator.calculateDistance(points.get(2), points.get(0));
+
+    return List.of(a, b, c);
+  }
+
+  /**
+   * Calculates the perimeter of a triangle given the lengths of its sides.
+   *
+   * @param sides a list containing the lengths of the sides of the triangle
+   * @return the perimeter of the triangle
+   */
+  private double calculatePerimeter(List<Double> sides) {
+    return sides.stream().mapToDouble(Double::doubleValue).sum();
+  }
+
+  /**
+   * Calculates the perimeter of a given triangle.
+   *
+   * @param triangle the triangle for which to calculate the perimeter
+   * @return the perimeter of the triangle
+   */
+  public double calculatePerimeter(Triangle triangle) {
+    List<Double> sides = getSides(triangle);
+
+    return calculatePerimeter(sides);
+  }
+
+  /**
+   * Calculates the area of a given triangle using Heron's formula.
+   *
+   * @param triangle the triangle for which to calculate the area
+   * @return the area of the triangle
+   */
+  public double calculateArea(Triangle triangle) {
+    List<Double> sides = getSides(triangle);
+    double p = calculatePerimeter(sides) / 2.0;
+
+    return Math.sqrt(sides.stream()
+          .map((side) -> p - side)
+          .reduce(p, (acc, num) -> acc * num));
+  }
+}
