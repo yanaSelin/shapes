@@ -1,9 +1,9 @@
-package lt.esdc.shapes.exeption;
+package lt.esdc.shapes.exception;
 
 /**
  * Exception thrown when coordinates are invalid.
  */
-public class InvalidCoordinatesException extends RuntimeException {
+public class InvalidCoordinatesException extends IllegalArgumentException {
 
   /**
    * Constructs a new InvalidCoordinatesException with the specified detail message and cause.

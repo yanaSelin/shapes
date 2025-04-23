@@ -1,26 +1,82 @@
 package lt.esdc.shapes.entity;
 
-// TODO: да, абстрактные геттеры, но рекорды удобные,
-//  дефолтную реализацию не хочется делать: зачем писать то, что можно не писать
-//  абстрактный клас в рекорде не унаследуешь
-//  не выставлять - тоже не вариант, нужно же получать данные
+import java.util.Objects;
 
 /**
- * Interface representing a point with x and y coordinates.
+ * Implementation of the Point interface using.
  */
-public interface Point {
-  /**
-   * Gets the x-coordinate of the point.
-   *
-   * @return the x-coordinate
-   */
-  double getX();
+public class Point {
+  @SuppressWarnings("checkstyle:MemberName")
+  private final double x;
+
+  @SuppressWarnings("checkstyle:MemberName")
+  private final double y;
 
   /**
-   * Gets the y-coordinate of the point.
+   * Constructs a PointImpl with the specified coordinates.
    *
-   * @return the y-coordinate
+   * @param x the x-coordinate of the point
+   * @param y the y-coordinate of the point
    */
-  @SuppressWarnings("checkstyle:MethodName")
-  double getY();
+  public Point(double x, double y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  /**
+   * Constructs a PointImpl with the specified integer coordinates.
+   *
+   * @param x the x-coordinate of the point
+   * @param y the y-coordinate of the point
+   */
+  public Point(int x, int y) {
+    this.x = x;
+    this.y = y;
+  }
+
+  /**
+   * Checks if this point is equal to another object.
+   *
+   * @param o the object to compare with
+   * @return true if the objects are equal, false otherwise
+   */
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Point point = (Point) o;
+    return Objects.equals(x, point.x) && Objects.equals(y, point.y);
+  }
+
+  /**
+   * Returns the hash code of this point.
+   *
+   * @return the hash code
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(x, y);
+  }
+
+  /**
+   * Returns a string representation of this point.
+   *
+   * @return a string representation of the point
+   */
+  @Override
+  public String toString() {
+    return "Point{" + "x=" + x + ", y=" + y + '}';
+  }
+
+  public double getX() {
+    return x;
+  }
+
+  public double getY() {
+    return y;
+  }
 }

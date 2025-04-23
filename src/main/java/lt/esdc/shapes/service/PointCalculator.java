@@ -1,14 +1,11 @@
 package lt.esdc.shapes.service;
 
-import java.math.BigDecimal;
-import java.math.MathContext;
 import lt.esdc.shapes.entity.Point;
 
 /**
  * Service class for performing calculations on points.
  */
-public class PointCalculator {
-
+public interface PointCalculator {
   /**
    * Calculates the distance between two points.
    *
@@ -16,10 +13,5 @@ public class PointCalculator {
    * @param p2 the second point
    * @return the distance between the two points
    */
-  public double calculateDistance(Point p1, Point p2) {
-    BigDecimal dx = BigDecimal.valueOf(p2.getX()).subtract(BigDecimal.valueOf(p1.getX()));
-    BigDecimal dy = BigDecimal.valueOf(p2.getY()).subtract(BigDecimal.valueOf(p1.getY()));
-    return dx.multiply(dx).add(dy.multiply(dy)).sqrt(MathContext.DECIMAL64).doubleValue();
-  }
-
+  double calculateDistance(Point p1, Point p2);
 }

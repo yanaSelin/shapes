@@ -1,20 +1,72 @@
 package lt.esdc.shapes.entity;
 
 import java.util.List;
-
-// TODO: да, абстрактные геттеры, но рекорды удобные,
-//  дефолтную реализацию не хочется делать: зачем писать то, что можно не писать
-//  абстрактный клас в рекорде не унаследуешь
-//  не выставлять - тоже не вариант, нужно же получать данные
+import java.util.Objects;
 
 /**
- * Interface representing a triangle with vertices.
+ * Implementation of the Triangle interface.
  */
-public interface Triangle {
+public class Triangle {
+  private final long id;
+
+  private final List<Point> vertices;
+
   /**
-   * Gets the vertices of the triangle.
+   * Constructs a TriangleImpl with the specified id and vertices.
    *
-   * @return a list of points representing the vertices of the triangle
+   * @param id       the unique identifier of the triangle
+   * @param vertices the list of vertices of the triangle
    */
-  List<Point> getVertices();
+  public Triangle(long id, List<Point> vertices) {
+    this.id = id;
+    this.vertices = vertices;
+  }
+
+  /**
+   * Checks if this triangle is equal to another object.
+   *
+   * @param o the object to compare with
+   * @return true if the objects are equal, false otherwise
+   */
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) {
+      return true;
+    }
+    if (o == null || getClass() != o.getClass()) {
+      return false;
+    }
+    Triangle triangle = (Triangle) o;
+    return Objects.equals(id, triangle.id)
+          && Objects.equals(vertices, triangle.vertices);
+  }
+
+  /**
+   * Returns the hash code of this triangle.
+   *
+   * @return the hash code
+   */
+  @Override
+  public int hashCode() {
+    return Objects.hash(id, vertices);
+  }
+
+  /**
+   * Returns a string representation of this triangle.
+   *
+   * @return a string representation of the triangle
+   */
+  @Override
+  public String toString() {
+    return "Triangle{" + "id=" + id + ", vertices=" + vertices + '}';
+  }
+
+  /**
+   * Returns the list of vertices of the triangle.
+   *
+   * @return the list of vertices
+   */
+  public List<Point> getVertices() {
+    return vertices;
+  }
 }

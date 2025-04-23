@@ -7,7 +7,21 @@ import static org.testng.Assert.assertTrue;
 
 import java.util.List;
 import lt.esdc.shapes.entity.Triangle;
-import lt.esdc.shapes.exeption.FailedToLoadTrianglesException;
+import lt.esdc.shapes.exception.FailedToLoadTrianglesException;
+import lt.esdc.shapes.factory.PointFactory;
+import lt.esdc.shapes.factory.TriangleFactory;
+import lt.esdc.shapes.factory.impl.PointFactoryImpl;
+import lt.esdc.shapes.factory.impl.TriangleFactoryImpl;
+import lt.esdc.shapes.io.CoordinatesReader;
+import lt.esdc.shapes.io.impl.CoordinatesReaderImpl;
+import lt.esdc.shapes.parser.CoordinatesParser;
+import lt.esdc.shapes.parser.impl.CoordinatesParserImpl;
+import lt.esdc.shapes.service.PointProperties;
+import lt.esdc.shapes.service.impl.PointPropertiesImpl;
+import lt.esdc.shapes.validator.CoordinatesValidator;
+import lt.esdc.shapes.validator.TriangleValidator;
+import lt.esdc.shapes.validator.impl.CoordinatesValidatorImpl;
+import lt.esdc.shapes.validator.impl.TriangleValidatorImpl;
 import org.testng.annotations.Test;
 
 // TODO: is it still unit tests? Looks like component/integration
@@ -19,10 +33,23 @@ public class LoaderTest {
   public static final String INVALID_COORDINATES_FILE
         = "src/test/resources/invalid_coordinates.txt";
 
+  private static Loader getLoader() {
+    CoordinatesValidator coordinatesValidator = new CoordinatesValidatorImpl();
+    PointProperties pointProperties = new PointPropertiesImpl();
+    TriangleValidator triangleValidator = new TriangleValidatorImpl(pointProperties);
+    CoordinatesParser parser = new CoordinatesParserImpl();
+    PointFactory pointFactory = new PointFactoryImpl();
+    TriangleFactory triangleFactory = new TriangleFactoryImpl();
+    CoordinatesReader reader = new CoordinatesReaderImpl();
+
+    return new Loader(coordinatesValidator, triangleValidator, parser,
+          pointFactory, triangleFactory, reader);
+  }
+
   @Test
   public void loadTrianglesValidFilePathReturnsListOfTriangles()
         throws FailedToLoadTrianglesException {
-    Loader loader = new Loader();
+    Loader loader = getLoader();
     List<Triangle> result = loader.loadTriangles(VALID_COORDINATES_FILE);
     assertNotNull(result);
     assertEquals(result.size(), 15);
@@ -30,7 +57,7 @@ public class LoaderTest {
 
   @Test
   public void loadTrianglesEmptyFileReturnsEmptyList() throws FailedToLoadTrianglesException {
-    Loader loader = new Loader();
+    Loader loader = getLoader();
     List<Triangle> result = loader.loadTriangles(EMPTY_FILE);
     assertNotNull(result);
     assertTrue(result.isEmpty());
@@ -39,7 +66,7 @@ public class LoaderTest {
   @Test
   public void loadTrianglesFileWithInvalidCoordinatesReturnsEmptyList()
         throws FailedToLoadTrianglesException {
-    Loader loader = new Loader();
+    Loader loader = getLoader();
     List<Triangle> result = loader.loadTriangles(INVALID_COORDINATES_FILE);
     assertNotNull(result);
     assertTrue(result.isEmpty());
@@ -48,7 +75,7 @@ public class LoaderTest {
   @Test
   public void loadTrianglesFileWithMixedValidAndInvalidCoordinatesReturnsListOfTriangles()
         throws FailedToLoadTrianglesException {
-    Loader loader = new Loader();
+    Loader loader = getLoader();
     List<Triangle> result = loader.loadTriangles(MIXED_COORDINATES_FILE);
     assertNotNull(result);
     assertEquals(result.size(), 6);
@@ -56,7 +83,7 @@ public class LoaderTest {
 
   @Test
   public void loadTrianglesNonExistentFileThrowsException() {
-    Loader loader = new Loader();
+    Loader loader = getLoader();
     assertThrows(FailedToLoadTrianglesException.class,
           () -> loader.loadTriangles(NON_EXISTENT_FILE));
   }

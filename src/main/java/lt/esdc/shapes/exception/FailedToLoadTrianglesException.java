@@ -1,4 +1,4 @@
-package lt.esdc.shapes.exeption;
+package lt.esdc.shapes.exception;
 
 /**
  * Exception thrown when there is a failure to load triangles.

@@ -6,8 +6,7 @@ import lt.esdc.shapes.entity.Point;
 /**
  * Service class for validating points.
  */
-public class PointProperties {
-
+public interface PointProperties {
   /**
    * Checks if three points are collinear.
    *
@@ -16,7 +15,7 @@ public class PointProperties {
    * @param c the third point
    * @return true if the points are collinear, false otherwise
    */
-  private boolean isCollinear(Point a, Point b, Point c) {
+  default boolean isCollinear(Point a, Point b, Point c) {
     if (a.equals(b) || a.equals(c) || b.equals(c)) {
       return true;
     }
@@ -31,21 +30,5 @@ public class PointProperties {
    * @param points the list of points
    * @return true if the points are collinear, false otherwise
    */
-  public boolean isCollinear(List<Point> points) {
-    if (points.size() < 3) {
-      return true;
-    }
-
-    for (int i = 0; i < points.size() - 2; i += 1) {
-      Point a = points.get(i);
-      Point b = points.get(i + 1);
-      Point c = points.get(i + 2);
-
-      if (!isCollinear(a, b, c)) {
-        return false;
-      }
-    }
-
-    return true;
-  }
+  boolean isCollinear(List<Point> points);
 }
