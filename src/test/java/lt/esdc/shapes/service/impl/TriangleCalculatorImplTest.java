@@ -166,4 +166,48 @@ public class TriangleCalculatorImplTest {
     List<Double> sides = calculator.getSides(triangle);
     assertEquals(sides, List.of(5.0, 5.0, 0.0));
   }
+
+  @Test
+  public void calculateDistanceFromOriginWithValidTriangleReturnsCorrectDistance() {
+    TriangleCalculator calculator = getTriangleCalculator();
+    Point a = new Point(0, 0);
+    Point b = new Point(6, 0);
+    Point c = new Point(0, 8);
+    Triangle triangle = new Triangle(1, List.of(a, b, c));
+    double distance = calculator.calculateDistanceFromOrigin(triangle);
+    assertEquals(distance, 4.0, 0.001);
+  }
+
+  @Test
+  public void calculateDistanceFromOriginWithNegativeCoordinatesReturnsCorrectDistance() {
+    TriangleCalculator calculator = getTriangleCalculator();
+    Point a = new Point(-3, -3);
+    Point b = new Point(-6, -3);
+    Point c = new Point(-3, -6);
+    Triangle triangle = new Triangle(1, List.of(a, b, c));
+    double distance = calculator.calculateDistanceFromOrigin(triangle);
+    assertEquals(distance, 4.242, 0.001);
+  }
+
+  @Test
+  public void calculateDistanceFromOriginWithCentroidAtOriginReturnsZero() {
+    TriangleCalculator calculator = getTriangleCalculator();
+    Point a = new Point(-1, 1);
+    Point b = new Point(1, -1);
+    Point c = new Point(0, 0);
+    Triangle triangle = new Triangle(1, List.of(a, b, c));
+    double distance = calculator.calculateDistanceFromOrigin(triangle);
+    assertEquals(distance, 0.0, 0.001);
+  }
+
+  @Test
+  public void calculateDistanceFromOriginWithSamePointsReturnsCorrectDistance() {
+    TriangleCalculator calculator = getTriangleCalculator();
+    Point a = new Point(3, 4);
+    Point b = new Point(3, 4);
+    Point c = new Point(3, 4);
+    Triangle triangle = new Triangle(1, List.of(a, b, c));
+    double distance = calculator.calculateDistanceFromOrigin(triangle);
+    assertEquals(distance, 5.0, 0.001);
+  }
 }

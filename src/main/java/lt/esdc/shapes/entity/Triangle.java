@@ -69,4 +69,13 @@ public class Triangle {
   public List<Point> getVertices() {
     return vertices;
   }
+
+  /**
+   * Returns the id of the triangle.
+   *
+   * @return the id
+   */
+  public long getId() {
+    return id;
+  }
 }
