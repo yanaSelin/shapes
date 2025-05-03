@@ -16,12 +16,14 @@ import lt.esdc.shapes.io.CoordinatesReader;
 import lt.esdc.shapes.io.impl.CoordinatesReaderImpl;
 import lt.esdc.shapes.parser.CoordinatesParser;
 import lt.esdc.shapes.parser.impl.CoordinatesParserImpl;
+import lt.esdc.shapes.repository.TriangleRepository;
 import lt.esdc.shapes.service.PointProperties;
 import lt.esdc.shapes.service.impl.PointPropertiesImpl;
 import lt.esdc.shapes.validator.CoordinatesValidator;
 import lt.esdc.shapes.validator.TriangleValidator;
 import lt.esdc.shapes.validator.impl.CoordinatesValidatorImpl;
 import lt.esdc.shapes.validator.impl.TriangleValidatorImpl;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 // TODO: is it still unit tests? Looks like component/integration
@@ -33,7 +35,11 @@ public class LoaderTest {
   public static final String INVALID_COORDINATES_FILE
         = "src/test/resources/invalid_coordinates.txt";
 
-  private static Loader getLoader() {
+  private TriangleRepository repository;
+
+  private Loader loader;
+
+  private static Loader getLoader(TriangleRepository repository) {
     CoordinatesValidator coordinatesValidator = new CoordinatesValidatorImpl();
     PointProperties pointProperties = new PointPropertiesImpl();
     TriangleValidator triangleValidator = new TriangleValidatorImpl(pointProperties);
@@ -43,47 +49,53 @@ public class LoaderTest {
     CoordinatesReader reader = new CoordinatesReaderImpl();
 
     return new Loader(coordinatesValidator, triangleValidator, parser,
-          pointFactory, triangleFactory, reader);
+          pointFactory, triangleFactory, reader, repository);
+  }
+
+  @BeforeMethod
+  public void setUp() {
+    repository = new TriangleRepository();
+    loader = getLoader(repository);
   }
 
   @Test
-  public void loadTrianglesValidFilePathReturnsListOfTriangles()
+  public void loadTrianglesValidFilePathStoresTrianglesInRepository()
         throws FailedToLoadTrianglesException {
-    Loader loader = getLoader();
-    List<Triangle> result = loader.loadTriangles(VALID_COORDINATES_FILE);
+    loader.loadTriangles(VALID_COORDINATES_FILE);
+    List<Triangle> result = repository.getAll();
     assertNotNull(result);
     assertEquals(result.size(), 15);
   }
 
   @Test
-  public void loadTrianglesEmptyFileReturnsEmptyList() throws FailedToLoadTrianglesException {
-    Loader loader = getLoader();
-    List<Triangle> result = loader.loadTriangles(EMPTY_FILE);
+  public void loadTrianglesEmptyFileAddsNoTrianglesToRepository()
+        throws FailedToLoadTrianglesException {
+    loader.loadTriangles(EMPTY_FILE);
+    List<Triangle> result = repository.getAll();
     assertNotNull(result);
     assertTrue(result.isEmpty());
   }
 
   @Test
-  public void loadTrianglesFileWithInvalidCoordinatesReturnsEmptyList()
+  public void loadTrianglesFileWithInvalidCoordinatesAddsNoTrianglesToRepository()
         throws FailedToLoadTrianglesException {
-    Loader loader = getLoader();
-    List<Triangle> result = loader.loadTriangles(INVALID_COORDINATES_FILE);
+    loader.loadTriangles(INVALID_COORDINATES_FILE);
+    List<Triangle> result = repository.getAll();
     assertNotNull(result);
     assertTrue(result.isEmpty());
   }
 
   @Test
-  public void loadTrianglesFileWithMixedValidAndInvalidCoordinatesReturnsListOfTriangles()
+  public void loadTrianglesFileWithMixedValidAndInvalidCoordinatesStoresValidTriangles()
         throws FailedToLoadTrianglesException {
-    Loader loader = getLoader();
-    List<Triangle> result = loader.loadTriangles(MIXED_COORDINATES_FILE);
+    loader.loadTriangles(MIXED_COORDINATES_FILE);
+    List<Triangle> result = repository.getAll();
     assertNotNull(result);
     assertEquals(result.size(), 6);
   }
 
   @Test
   public void loadTrianglesNonExistentFileThrowsException() {
-    Loader loader = getLoader();
     assertThrows(FailedToLoadTrianglesException.class,
           () -> loader.loadTriangles(NON_EXISTENT_FILE));
   }

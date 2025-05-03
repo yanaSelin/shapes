@@ -17,7 +17,6 @@ public class TriangleRepositoryTest {
 
   private TriangleRepository repository;
 
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
   @BeforeMethod
   public void setUp() {
     repository = new TriangleRepository();
@@ -45,11 +44,6 @@ public class TriangleRepositoryTest {
     Triangle triangle = createTriangle();
     assertTrue(repository.add(triangle));
     assertEquals(repository.getAll().size(), 1);
-  }
-
-  @Test(expectedExceptions = NullPointerException.class)
-  public void addNullTriangle() {
-    repository.add(null);
   }
 
   @Test

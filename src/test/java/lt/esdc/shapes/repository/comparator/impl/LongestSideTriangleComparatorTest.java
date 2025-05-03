@@ -16,7 +16,6 @@ import org.testng.annotations.Test;
 public class LongestSideTriangleComparatorTest {
   private LongestSideTriangleComparator comparator;
 
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
   @BeforeMethod
   public void setUp() {
     PointCalculator pointCalculator = new PointCalculatorImpl();

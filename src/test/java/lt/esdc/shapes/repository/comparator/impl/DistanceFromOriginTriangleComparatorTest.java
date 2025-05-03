@@ -16,7 +16,6 @@ import org.testng.annotations.Test;
 public class DistanceFromOriginTriangleComparatorTest {
   private DistanceFromOriginTriangleComparator comparator;
 
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
   @BeforeMethod
   public void setUp() {
     PointCalculator pointCalculator = new PointCalculatorImpl();

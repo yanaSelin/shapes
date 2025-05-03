@@ -12,7 +12,6 @@ import org.testng.annotations.Test;
 public class IdTriangleComparatorTest {
   private IdTriangleComparator comparator;
 
-  @SuppressWarnings("checkstyle:MissingJavadocMethod")
   @BeforeMethod
   public void setUp() {
     comparator = new IdTriangleComparator();

@@ -6,16 +6,19 @@ import java.util.List;
 import lt.esdc.shapes.entity.Point;
 import lt.esdc.shapes.entity.Triangle;
 import lt.esdc.shapes.service.TriangleCalculator;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class TriangleCalculatorImplTest {
-  private static TriangleCalculator getTriangleCalculator() {
-    return new TriangleCalculatorImpl(new PointCalculatorImpl());
+  TriangleCalculator calculator;
+
+  @BeforeMethod
+  public void setUp() {
+    calculator = new TriangleCalculatorImpl(new PointCalculatorImpl());
   }
 
   @Test
   public void calculatePerimeterWithValidTriangleReturnsCorrectPerimeter() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(3, 0);
     Point c = new Point(0, 4);
@@ -26,7 +29,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculatePerimeterWithCollinearPointsReturnsSumOfDistances() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(1, 1);
     Point c = new Point(2, 2);
@@ -37,7 +39,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculatePerimeterWithNegativeCoordinatesReturnsCorrectPerimeter() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(-1, -1);
     Point b = new Point(-4, -1);
     Point c = new Point(-1, -5);
@@ -48,7 +49,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculatePerimeterWithSamePointsReturnsZero() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(0, 0);
     Point c = new Point(0, 0);
@@ -59,7 +59,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculatePerimeterWithTwoSamePointsReturnsDistanceBetweenDifferentPoints() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(3, 4);
     Point c = new Point(0, 0);
@@ -70,7 +69,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateAreaWithValidTriangleReturnsCorrectArea() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(4, 0);
     Point c = new Point(0, 3);
@@ -81,7 +79,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateAreaWithCollinearPointsReturnsZero() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(1, 1);
     Point c = new Point(2, 2);
@@ -92,7 +89,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateAreaWithNegativeCoordinatesReturnsCorrectArea() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(-1, -1);
     Point b = new Point(-4, -1);
     Point c = new Point(-1, -5);
@@ -103,7 +99,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateAreaWithSamePointsReturnsZero() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(0, 0);
     Point c = new Point(0, 0);
@@ -114,7 +109,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateAreaWithTwoSamePointsReturnsZero() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(3, 4);
     Point c = new Point(0, 0);
@@ -125,7 +119,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void getTriangleSidesWithValidReturnsCorrectSides() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(3, 0);
     Point c = new Point(0, 4);
@@ -136,7 +129,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void getSidesWithNegativeCoordinatesReturnsCorrectSides() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(-1, -1);
     Point b = new Point(-4, -1);
     Point c = new Point(-1, -5);
@@ -147,7 +139,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void getSidesWithSamePointsReturnsZeroSides() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(0, 0);
     Point c = new Point(0, 0);
@@ -158,7 +149,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void getSidesWithTwoSamePointsReturnsCorrectSides() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(3, 4);
     Point c = new Point(0, 0);
@@ -169,29 +159,26 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateDistanceFromOriginWithValidTriangleReturnsCorrectDistance() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(0, 0);
     Point b = new Point(6, 0);
     Point c = new Point(0, 8);
     Triangle triangle = new Triangle(1, List.of(a, b, c));
     double distance = calculator.calculateDistanceFromOrigin(triangle);
-    assertEquals(distance, 4.0, 0.001);
+    assertEquals(distance, 3.333, 0.001);
   }
 
   @Test
   public void calculateDistanceFromOriginWithNegativeCoordinatesReturnsCorrectDistance() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(-3, -3);
     Point b = new Point(-6, -3);
     Point c = new Point(-3, -6);
     Triangle triangle = new Triangle(1, List.of(a, b, c));
     double distance = calculator.calculateDistanceFromOrigin(triangle);
-    assertEquals(distance, 4.242, 0.001);
+    assertEquals(distance, 5.657, 0.001);
   }
 
   @Test
   public void calculateDistanceFromOriginWithCentroidAtOriginReturnsZero() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(-1, 1);
     Point b = new Point(1, -1);
     Point c = new Point(0, 0);
@@ -202,7 +189,6 @@ public class TriangleCalculatorImplTest {
 
   @Test
   public void calculateDistanceFromOriginWithSamePointsReturnsCorrectDistance() {
-    TriangleCalculator calculator = getTriangleCalculator();
     Point a = new Point(3, 4);
     Point b = new Point(3, 4);
     Point c = new Point(3, 4);

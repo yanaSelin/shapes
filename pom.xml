@@ -23,6 +23,7 @@
                 <configuration>
                     <argLine>
                         -XX:+IgnoreUnrecognizedVMOptions -XX:-UseCompressedClassPointers
+                        -XX:+EnableDynamicAgentLoading
                         -javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar
                     </argLine>
                 </configuration>
@@ -33,7 +34,7 @@
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
-            <version>RELEASE</version>
+            <version>7.11.0</version>
             <scope>test</scope>
         </dependency>
         <!-- SLF4J API -->

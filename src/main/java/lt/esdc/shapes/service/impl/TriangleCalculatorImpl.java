@@ -90,7 +90,6 @@ public class TriangleCalculatorImpl implements TriangleCalculator {
   @Override
   public double calculateDistanceFromOrigin(Triangle triangle) {
     Point centroid = getCentroid(triangle);
-    return Math.sqrt(centroid.getX() * centroid.getX()
-          + centroid.getY() * centroid.getY());
+    return pointCalculator.calculateDistance(centroid, new Point(0, 0));
   }
 }

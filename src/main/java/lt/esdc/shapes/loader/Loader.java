@@ -3,7 +3,6 @@ package lt.esdc.shapes.loader;
 import java.util.ArrayList;
 import java.util.List;
 import lt.esdc.shapes.entity.Point;
-import lt.esdc.shapes.entity.Triangle;
 import lt.esdc.shapes.exception.FailedToLoadTrianglesException;
 import lt.esdc.shapes.exception.InvalidCoordinatesException;
 import lt.esdc.shapes.exception.InvalidSourceFileException;
@@ -11,6 +10,7 @@ import lt.esdc.shapes.factory.PointFactory;
 import lt.esdc.shapes.factory.TriangleFactory;
 import lt.esdc.shapes.io.CoordinatesReader;
 import lt.esdc.shapes.parser.CoordinatesParser;
+import lt.esdc.shapes.repository.TriangleRepository;
 import lt.esdc.shapes.validator.CoordinatesValidator;
 import lt.esdc.shapes.validator.TriangleValidator;
 
@@ -32,6 +32,8 @@ public class Loader {
 
   private final CoordinatesReader reader;
 
+  private final TriangleRepository repository;
+
   /**
    * Constructs a Loader instance with the required dependencies.
    *
@@ -47,13 +49,15 @@ public class Loader {
                 CoordinatesParser parser,
                 PointFactory pointFactory,
                 TriangleFactory triangleFactory,
-                CoordinatesReader reader) {
+                CoordinatesReader reader,
+                TriangleRepository repository) {
     this.coordinatesValidator = coordinatesValidator;
     this.triangleValidator = triangleValidator;
     this.parser = parser;
     this.pointFactory = pointFactory;
     this.triangleFactory = triangleFactory;
     this.reader = reader;
+    this.repository = repository;
   }
 
   /**
@@ -77,18 +81,17 @@ public class Loader {
    * Loads triangles from a file.
    *
    * @param path the path to the file containing the coordinates
-   * @return a list of triangles
    * @throws FailedToLoadTrianglesException if the triangles cannot be loaded
    */
-  public List<Triangle> loadTriangles(String path) throws FailedToLoadTrianglesException {
+  public void loadTriangles(String path) throws FailedToLoadTrianglesException {
     try {
-      return reader.getCoordinatesLines(path).stream()
+      reader.getCoordinatesLines(path).stream()
             .filter(coordinatesValidator::isValidCoordinateLine)
             .map(parser::parseCoordinates)
             .map(this::coordinatesToPoints)
             .filter(triangleValidator::isValidTriangle)
             .map(triangleFactory::getTriangle)
-            .toList();
+            .forEach(repository::add);
     } catch (InvalidCoordinatesException | InvalidSourceFileException e) {
       throw new FailedToLoadTrianglesException("Failed to load triangles from file: " + path, e);
     }
