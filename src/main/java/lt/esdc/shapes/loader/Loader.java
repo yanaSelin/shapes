@@ -3,21 +3,23 @@ package lt.esdc.shapes.loader;
 import java.util.ArrayList;
 import java.util.List;
 import lt.esdc.shapes.entity.Point;
+import lt.esdc.shapes.entity.Triangle;
 import lt.esdc.shapes.exception.FailedToLoadTrianglesException;
 import lt.esdc.shapes.exception.InvalidCoordinatesException;
 import lt.esdc.shapes.exception.InvalidSourceFileException;
 import lt.esdc.shapes.factory.PointFactory;
 import lt.esdc.shapes.factory.TriangleFactory;
 import lt.esdc.shapes.io.CoordinatesReader;
+import lt.esdc.shapes.observer.Observer;
 import lt.esdc.shapes.parser.CoordinatesParser;
 import lt.esdc.shapes.repository.TriangleRepository;
 import lt.esdc.shapes.validator.CoordinatesValidator;
 import lt.esdc.shapes.validator.TriangleValidator;
 
 /**
- * Service class for loading triangles from a file.
- * This class is responsible for reading coordinates from a file, validating them,
- * converting them into points, and creating triangles.
+ * The Loader class is responsible for loading triangles from a file.
+ * It validates the coordinates, parses them, and creates Triangle objects.
+ * It also notifies an observer when a triangle is loaded.
  */
 public class Loader {
   private final CoordinatesValidator coordinatesValidator;
@@ -34,6 +36,8 @@ public class Loader {
 
   private final TriangleRepository repository;
 
+  private final Observer<Triangle> observer;
+
   /**
    * Constructs a Loader instance with the required dependencies.
    *
@@ -43,6 +47,8 @@ public class Loader {
    * @param pointFactory the factory for creating Point objects
    * @param triangleFactory the factory for creating Triangle objects
    * @param reader the reader for reading coordinate lines from a file
+   * @param repository the repository to store triangles
+   * @param observer the observer to track changes in triangles
    */
   public Loader(CoordinatesValidator coordinatesValidator,
                 TriangleValidator triangleValidator,
@@ -50,7 +56,8 @@ public class Loader {
                 PointFactory pointFactory,
                 TriangleFactory triangleFactory,
                 CoordinatesReader reader,
-                TriangleRepository repository) {
+                TriangleRepository repository,
+                Observer<Triangle> observer) {
     this.coordinatesValidator = coordinatesValidator;
     this.triangleValidator = triangleValidator;
     this.parser = parser;
@@ -58,6 +65,7 @@ public class Loader {
     this.triangleFactory = triangleFactory;
     this.reader = reader;
     this.repository = repository;
+    this.observer = observer;
   }
 
   /**
@@ -91,7 +99,10 @@ public class Loader {
             .map(this::coordinatesToPoints)
             .filter(triangleValidator::isValidTriangle)
             .map(triangleFactory::getTriangle)
-            .forEach(repository::add);
+            .forEach((triangle) -> {
+              triangle.attach(observer);
+              repository.add(triangle);
+            });
     } catch (InvalidCoordinatesException | InvalidSourceFileException e) {
       throw new FailedToLoadTrianglesException("Failed to load triangles from file: " + path, e);
     }

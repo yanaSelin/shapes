@@ -3,7 +3,8 @@ package lt.esdc.shapes.entity;
 import java.util.Objects;
 
 /**
- * Implementation of the Point interface using.
+ * Represents a point in a 2D space with x and y coordinates.
+ * This class is immutable and provides methods to access the coordinates.
  */
 public class Point {
   @SuppressWarnings("checkstyle:MemberName")
@@ -13,7 +14,7 @@ public class Point {
   private final double y;
 
   /**
-   * Constructs a PointImpl with the specified coordinates.
+   * Constructs a Point with the specified coordinates.
    *
    * @param x the x-coordinate of the point
    * @param y the y-coordinate of the point
@@ -24,7 +25,7 @@ public class Point {
   }
 
   /**
-   * Constructs a PointImpl with the specified integer coordinates.
+   * Constructs a Point with the specified integer coordinates.
    *
    * @param x the x-coordinate of the point
    * @param y the y-coordinate of the point

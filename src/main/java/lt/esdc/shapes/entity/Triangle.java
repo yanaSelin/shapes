@@ -1,18 +1,23 @@
 package lt.esdc.shapes.entity;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import lt.esdc.shapes.observer.Observable;
+import lt.esdc.shapes.observer.Observer;
 
 /**
- * Implementation of the Triangle interface.
+ * The Triangle class represents a triangle shape with a unique identifier and a list of vertices.
+ * It implements the Observable interface to allow observers to be notified of changes.
  */
-public class Triangle {
+public class Triangle implements Observable<Triangle> {
+  private final List<Observer<Triangle>> observers = new ArrayList<>();
   private final long id;
 
-  private final List<Point> vertices;
+  private List<Point> vertices;
 
   /**
-   * Constructs a TriangleImpl with the specified id and vertices.
+   * Constructs a Triangle with the specified id and vertices.
    *
    * @param id       the unique identifier of the triangle
    * @param vertices the list of vertices of the triangle
@@ -22,12 +27,6 @@ public class Triangle {
     this.vertices = vertices;
   }
 
-  /**
-   * Checks if this triangle is equal to another object.
-   *
-   * @param o the object to compare with
-   * @return true if the objects are equal, false otherwise
-   */
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -41,41 +40,46 @@ public class Triangle {
           && Objects.equals(vertices, triangle.vertices);
   }
 
-  /**
-   * Returns the hash code of this triangle.
-   *
-   * @return the hash code
-   */
   @Override
   public int hashCode() {
     return Objects.hash(id, vertices);
   }
 
-  /**
-   * Returns a string representation of this triangle.
-   *
-   * @return a string representation of the triangle
-   */
   @Override
   public String toString() {
     return "Triangle{" + "id=" + id + ", vertices=" + vertices + '}';
   }
 
-  /**
-   * Returns the list of vertices of the triangle.
-   *
-   * @return the list of vertices
-   */
   public List<Point> getVertices() {
     return vertices;
   }
 
   /**
-   * Returns the id of the triangle.
+   * Sets the vertices of the triangle and notifies observers of the change.
    *
-   * @return the id
+   * @param vertices the new list of vertices
    */
+  public void setVertices(List<Point> vertices) {
+    this.vertices = vertices;
+    this.notifyObservers();
+  }
+
   public long getId() {
     return id;
+  }
+
+  @Override
+  public void attach(Observer<Triangle> observer) {
+    observers.add(observer);
+  }
+
+  @Override
+  public void detach(Observer<Triangle> observer) {
+    observers.remove(observer);
+  }
+
+  @Override
+  public void notifyObservers() {
+    observers.forEach(observer -> observer.update(this));
   }
 }
