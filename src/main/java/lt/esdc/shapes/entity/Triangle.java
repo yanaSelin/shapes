@@ -12,6 +12,7 @@ import lt.esdc.shapes.observer.Observer;
  */
 public class Triangle implements Observable<Triangle> {
   private final List<Observer<Triangle>> observers = new ArrayList<>();
+
   private final long id;
 
   private List<Point> vertices;
@@ -47,7 +48,12 @@ public class Triangle implements Observable<Triangle> {
 
   @Override
   public String toString() {
-    return "Triangle{" + "id=" + id + ", vertices=" + vertices + '}';
+    StringBuilder sb = new StringBuilder();
+    sb.append("Triangle{")
+          .append("id=").append(id)
+          .append(", vertices=").append(vertices)
+          .append('}');
+    return sb.toString();
   }
 
   public List<Point> getVertices() {

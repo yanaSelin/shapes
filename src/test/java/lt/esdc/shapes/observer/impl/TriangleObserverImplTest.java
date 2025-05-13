@@ -46,8 +46,8 @@ public class TriangleObserverImplTest {
 
     TriangleParameters parameters = warehouse.get(triangle.getId());
     assertNotNull(parameters, "Parameters should be stored in warehouse");
-    assertEquals(parameters.getPerimeter(), expectedPerimeter, 0.001);
-    assertEquals(parameters.getArea(), expectedArea, 0.001);
+    assertEquals(parameters.perimeter(), expectedPerimeter, 0.001);
+    assertEquals(parameters.area(), expectedArea, 0.001);
   }
 
   @Test
@@ -71,11 +71,11 @@ public class TriangleObserverImplTest {
     TriangleParameters parameters1 = warehouse.get(1L);
     TriangleParameters parameters2 = warehouse.get(2L);
 
-    assertEquals(parameters1.getPerimeter(), expectedPerimeter1, 0.001);
-    assertEquals(parameters1.getArea(), expectedArea1, 0.001);
+    assertEquals(parameters1.perimeter(), expectedPerimeter1, 0.001);
+    assertEquals(parameters1.area(), expectedArea1, 0.001);
 
-    assertEquals(parameters2.getPerimeter(), expectedPerimeter2, 0.001);
-    assertEquals(parameters2.getArea(), expectedArea2, 0.001);
+    assertEquals(parameters2.perimeter(), expectedPerimeter2, 0.001);
+    assertEquals(parameters2.area(), expectedArea2, 0.001);
   }
 
   private Triangle createTriangle(long id) {

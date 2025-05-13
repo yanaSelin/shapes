@@ -81,8 +81,8 @@ public class TriangleCalculatorImpl implements TriangleCalculator {
 
   private Point getCentroid(Triangle triangle) {
     List<Point> points = triangle.getVertices();
-    double x = points.stream().mapToDouble(Point::getX).sum() / 3;
-    double y = points.stream().mapToDouble(Point::getY).sum() / 3;
+    double x = points.stream().mapToDouble(Point::x).sum() / 3;
+    double y = points.stream().mapToDouble(Point::y).sum() / 3;
 
     return new Point(x, y);
   }

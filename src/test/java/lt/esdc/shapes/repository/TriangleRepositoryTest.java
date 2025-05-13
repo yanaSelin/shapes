@@ -7,9 +7,10 @@ import static org.testng.Assert.assertTrue;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Predicate;
 import lt.esdc.shapes.entity.Point;
 import lt.esdc.shapes.entity.Triangle;
+import lt.esdc.shapes.repository.comparator.TriangleComparator;
+import lt.esdc.shapes.repository.predicate.TrianglePredicate;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -105,7 +106,9 @@ public class TriangleRepositoryTest {
     repository.add(triangle2);
     repository.add(triangle3);
 
-    List<Triangle> sorted = repository.sort(Comparator.comparing(Triangle::getId));
+    List<Triangle> sorted = repository
+          .sort((TriangleComparator) Comparator.comparing(Triangle::getId)
+          );
 
     assertEquals(sorted.get(0), triangle2);
     assertEquals(sorted.get(1), triangle3);
@@ -114,7 +117,8 @@ public class TriangleRepositoryTest {
 
   @Test
   public void sortEmptyRepository() {
-    List<Triangle> sorted = repository.sort(Comparator.comparing(Triangle::getId));
+    List<Triangle> sorted = repository
+          .sort((TriangleComparator) Comparator.comparing(Triangle::getId));
     assertTrue(sorted.isEmpty());
   }
 
@@ -128,7 +132,7 @@ public class TriangleRepositoryTest {
     repository.add(triangle2);
     repository.add(triangle3);
 
-    Predicate<Triangle> idGreaterThan1 = triangle -> triangle.getId() > 1;
+    TrianglePredicate idGreaterThan1 = triangle -> triangle.getId() > 1;
     List<Triangle> result = repository.query(idGreaterThan1);
 
     assertEquals(result.size(), 2);
@@ -151,7 +155,7 @@ public class TriangleRepositoryTest {
     repository.add(triangle1);
     repository.add(triangle2);
 
-    Predicate<Triangle> idGreaterThan10 = triangle -> triangle.getId() > 10;
+    TrianglePredicate idGreaterThan10 = triangle -> triangle.getId() > 10;
     List<Triangle> result = repository.query(idGreaterThan10);
 
     assertTrue(result.isEmpty());

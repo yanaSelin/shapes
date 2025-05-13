@@ -1,10 +1,10 @@
 package lt.esdc.shapes.repository;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
-import java.util.function.Predicate;
 import lt.esdc.shapes.entity.Triangle;
+import lt.esdc.shapes.repository.comparator.TriangleComparator;
+import lt.esdc.shapes.repository.predicate.TrianglePredicate;
 
 /**
  * Repository for storing and managing Triangle objects.
@@ -64,7 +64,7 @@ public class TriangleRepository {
    * @param comparator the comparator to use for sorting
    * @return the sorted list of triangles
    */
-  public List<Triangle> sort(Comparator<Triangle> comparator) {
+  public List<Triangle> sort(TriangleComparator comparator) {
     return triangles.stream()
           .sorted(comparator)
           .toList();
@@ -76,7 +76,7 @@ public class TriangleRepository {
    * @param predicate the predicate to use for querying
    * @return the list of triangles that match the predicate
    */
-  public List<Triangle> query(Predicate<Triangle> predicate) {
+  public List<Triangle> query(TrianglePredicate predicate) {
     return triangles.stream()
           .filter(predicate)
           .toList();

@@ -20,8 +20,8 @@ public interface PointProperties {
       return true;
     }
 
-    return (c.getX() - a.getX()) / (b.getX() - a.getX())
-          == (c.getY() - a.getY()) / (b.getY() - a.getY());
+    return (c.x() - a.x()) / (b.x() - a.x())
+          == (c.y() - a.y()) / (b.y() - a.y());
   }
 
   /**

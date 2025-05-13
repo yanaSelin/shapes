@@ -25,9 +25,11 @@ import lt.esdc.shapes.repository.TriangleRepository;
 import lt.esdc.shapes.service.PointCalculator;
 import lt.esdc.shapes.service.PointProperties;
 import lt.esdc.shapes.service.TriangleCalculator;
+import lt.esdc.shapes.service.TriangleService;
 import lt.esdc.shapes.service.impl.PointCalculatorImpl;
 import lt.esdc.shapes.service.impl.PointPropertiesImpl;
 import lt.esdc.shapes.service.impl.TriangleCalculatorImpl;
+import lt.esdc.shapes.service.impl.TriangleServiceImpl;
 import lt.esdc.shapes.validator.CoordinatesValidator;
 import lt.esdc.shapes.validator.TriangleValidator;
 import lt.esdc.shapes.validator.impl.CoordinatesValidatorImpl;
@@ -37,7 +39,6 @@ import lt.esdc.shapes.warehouse.Warehouse;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-// TODO: is it still unit tests? Looks like component/integration
 public class LoaderTest {
   public static final String VALID_COORDINATES_FILE = "src/test/resources/valid_coordinates.txt";
   public static final String EMPTY_FILE = "src/test/resources/empty_file.txt";
@@ -61,9 +62,11 @@ public class LoaderTest {
     PointCalculator pointCalculator = new PointCalculatorImpl();
     TriangleCalculator triangleCalculator = new TriangleCalculatorImpl(pointCalculator);
     Observer<Triangle> observer = new TriangleObserverImpl(triangleCalculator);
+    TriangleService triangleService = new TriangleServiceImpl(repository, observer,
+          triangleCalculator);
 
     return new Loader(coordinatesValidator, triangleValidator, parser,
-          pointFactory, triangleFactory, reader, repository, observer);
+          pointFactory, triangleFactory, reader, triangleService);
   }
 
   @BeforeMethod
@@ -135,8 +138,8 @@ public class LoaderTest {
     Warehouse warehouse = Warehouse.getInstance();
     TriangleParameters updatedParams = warehouse.get(triangleId);
     assertNotNull(updatedParams);
-    assertEquals(updatedParams.getArea(), 50.0, 0.001);
-    assertEquals(updatedParams.getPerimeter(), 34.14, 0.01);
+    assertEquals(updatedParams.area(), 50.0, 0.001);
+    assertEquals(updatedParams.perimeter(), 34.14, 0.01);
 
     newVertices = new ArrayList<>();
     newVertices.add(new Point(0, 0));
@@ -147,7 +150,7 @@ public class LoaderTest {
 
     updatedParams = warehouse.get(triangleId);
     assertNotNull(updatedParams);
-    assertEquals(updatedParams.getArea(), 200.0, 0.001);
-    assertEquals(updatedParams.getPerimeter(), 68.28, 0.01);
+    assertEquals(updatedParams.area(), 200.0, 0.001);
+    assertEquals(updatedParams.perimeter(), 68.28, 0.01);
   }
 }
