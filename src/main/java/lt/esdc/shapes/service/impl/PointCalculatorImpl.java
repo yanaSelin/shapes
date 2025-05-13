@@ -18,8 +18,8 @@ public class PointCalculatorImpl implements PointCalculator {
    * @return the distance between the two points
    */
   public double calculateDistance(Point p1, Point p2) {
-    BigDecimal dx = BigDecimal.valueOf(p2.getX()).subtract(BigDecimal.valueOf(p1.getX()));
-    BigDecimal dy = BigDecimal.valueOf(p2.getY()).subtract(BigDecimal.valueOf(p1.getY()));
+    BigDecimal dx = BigDecimal.valueOf(p2.x()).subtract(BigDecimal.valueOf(p1.x()));
+    BigDecimal dy = BigDecimal.valueOf(p2.y()).subtract(BigDecimal.valueOf(p1.y()));
     return dx.multiply(dx).add(dy.multiply(dy)).sqrt(MathContext.DECIMAL64).doubleValue();
   }
 

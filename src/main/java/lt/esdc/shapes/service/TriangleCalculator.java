@@ -24,10 +24,18 @@ public interface TriangleCalculator {
   double calculatePerimeter(Triangle triangle);
 
   /**
-   * Calculates the area of a given triangle using Heron's formula.
+   * Calculates the area of a given triangle.
    *
    * @param triangle the triangle for which to calculate the area
    * @return the area of the triangle
    */
   double calculateArea(Triangle triangle);
+
+  /**
+   * Calculates the distance from the origin (0, 0) to the centroid of a given triangle.
+   *
+   * @param triangle the triangle for which to calculate the distance from the origin
+   * @return the distance from the origin to the centroid of the triangle
+   */
+  double calculateDistanceFromOrigin(Triangle triangle);
 }

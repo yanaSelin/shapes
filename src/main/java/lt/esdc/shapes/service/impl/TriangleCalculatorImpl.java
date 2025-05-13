@@ -78,4 +78,18 @@ public class TriangleCalculatorImpl implements TriangleCalculator {
           .map((side) -> p - side)
           .reduce(p, (acc, num) -> acc * num));
   }
+
+  private Point getCentroid(Triangle triangle) {
+    List<Point> points = triangle.getVertices();
+    double x = points.stream().mapToDouble(Point::x).sum() / 3;
+    double y = points.stream().mapToDouble(Point::y).sum() / 3;
+
+    return new Point(x, y);
+  }
+
+  @Override
+  public double calculateDistanceFromOrigin(Triangle triangle) {
+    Point centroid = getCentroid(triangle);
+    return pointCalculator.calculateDistance(centroid, new Point(0, 0));
+  }
 }
